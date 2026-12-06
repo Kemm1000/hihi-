@@ -1,60 +1,485 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thư tỏ tình</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Thư tỏ tình 💌</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; overflow: hidden; }
-  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: radial-gradient(ellipse at top, #3b1a5c 0%, #1a0a2e 60%, #0b0415 100%); }
-  #scene { position: fixed; inset: 0; overflow: hidden; }
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap');
 
-  .sao { position: absolute; width: 3px; height: 3px; background: #fff; border-radius: 50%; z-index: 0; animation: nhay 2.5s ease-in-out infinite alternate; }
-  @keyframes nhay { from { opacity: .15; } to { opacity: 1; } }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-  #thienthan { position: absolute; left: 12%; bottom: 22%; z-index: 3; font-size: 64px; user-select: none; filter: drop-shadow(0 0 12px #ffe27a); animation: lo 2.4s ease-in-out infinite alternate; }
-  #thienthan.keo { animation: lo 2.4s ease-in-out infinite alternate, keo .35s ease; }
-  @keyframes lo { to { transform: translateY(-14px); } }
-  @keyframes keo { 50% { scale: 1.2; } }
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
 
-  #tho { position: absolute; right: 12%; top: 30%; z-index: 2; width: 124px; height: 86px; background: #fff3f6; border-radius: 8px; box-shadow: 0 0 26px #ff7eb3; transition: opacity .4s; }
-  #tho::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 52%; background: #ffd1e0; clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 8px 8px 0 0; }
-  #tho::after { content: '❤'; position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); color: #ff3d7f; font-size: 22px; }
-  #tho.rung { animation: rung .5s; }
-  @keyframes rung { 20% { transform: rotate(-8deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(4deg); } }
+  body {
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(ellipse at top, #3b1a5c 0%, #1a0a2e 60%, #0b0415 100%);
+    user-select: none;
+  }
 
-  .mui { position: absolute; z-index: 1; width: 90px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #c9a06a, #ffe0a3); transform-origin: 0 50%; }
-  .mui::after { content: ''; position: absolute; right: -14px; top: -7px; border-left: 16px solid #ff4d79; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  #scene {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
 
-  #the { position: absolute; left: 50%; top: 50%; z-index: 5; width: min(86vw, 340px); padding: 28px 22px 24px; border-radius: 20px; background: rgba(255,245,250,.97); color: #3b1a3f; text-align: center; box-shadow: 0 0 40px #ff7eb3; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.6); transition: opacity .5s, transform .6s cubic-bezier(.2,.9,.3,1.2); }
-  #the.hien { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
-  #the h2 { font-size: 24px; line-height: 1.3; margin-bottom: 24px; }
-  .nut { display: flex; justify-content: center; align-items: center; gap: 18px; min-height: 60px; }
-  .nut button { border: 0; border-radius: 30px; padding: 12px 24px; font-size: 18px; font-weight: bold; cursor: pointer; transition: transform .3s; }
-  #khong { background: #e9e0ee; color: #5a4a63; }
-  #khong.an { display: none; }
-  #co { background: #ff4d79; color: #fff; box-shadow: 0 6px 16px rgba(255,77,121,.4); }
-  #goi { height: 22px; margin-top: 14px; font-size: 14px; color: #a0607f; }
-  #hihi { margin-top: 18px; font-size: 28px; font-weight: bold; color: #ff4d79; opacity: 0; transform: translateY(10px); transition: all .6s; }
-  #hihi.hien { opacity: 1; transform: none; }
+  /* Sao lấp lánh trên bầu trời */
+  .sao {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 0;
+    box-shadow: 0 0 6px #fff;
+    animation: nhay 2.5s ease-in-out infinite alternate;
+  }
 
-  .tim { position: fixed; top: -40px; font-size: 22px; pointer-events: none; animation: roi 2.8s linear forwards; }
-  @keyframes roi { to { transform: translateY(110vh) rotate(360deg); opacity: .2; } }
+  @keyframes nhay {
+    from { opacity: 0.15; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Thiên thần Cupid */
+  #thienthan {
+    position: absolute;
+    left: 8%;
+    bottom: 18%;
+    z-index: 3;
+    width: clamp(95px, 22vw, 130px);
+    height: clamp(120px, 28vw, 160px);
+    filter: drop-shadow(0 0 16px rgba(255, 226, 122, 0.65));
+    animation: lo 2.4s ease-in-out infinite alternate;
+    transition: transform 0.2s;
+  }
+
+  #thienthan svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  #thienthan.keo {
+    animation: lo 2.4s ease-in-out infinite alternate, keo 0.35s ease;
+  }
+
+  @keyframes lo {
+    to { transform: translateY(-14px); }
+  }
+
+  @keyframes keo {
+    50% { transform: translateY(-7px) scale(1.15) rotate(-5deg); }
+  }
+
+  /* Lá thư bay lơ lửng */
+  #tho {
+    position: absolute;
+    right: 10%;
+    top: 24%;
+    z-index: 1;
+    width: clamp(110px, 26vw, 140px);
+    height: clamp(76px, 18vw, 96px);
+    border-radius: 12px;
+    border: 1.5px solid #ffc4d9;
+    background: repeating-linear-gradient(180deg, transparent 0 17px, rgba(216, 27, 96, 0.1) 17px 18px),
+                linear-gradient(160deg, #fffdfb, #ffeaf2);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 28px rgba(255, 126, 179, 0.65);
+    transform: rotate(-4deg);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+
+  #tho::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: -1px;
+    height: 55%;
+    border-radius: 11px 11px 0 0;
+    background: linear-gradient(#ffd0e0, #ffb3cf);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  #tho::after {
+    content: '❤';
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    background: radial-gradient(circle at 35% 35%, #ff8fb5, #d81b60);
+    box-shadow: 0 3px 10px rgba(216, 27, 96, 0.5);
+  }
+
+  .tem {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    z-index: 1;
+    width: 22px;
+    height: 26px;
+    border: 2px dashed #d81b60;
+    border-radius: 3px;
+    background: #fff;
+    color: #d81b60;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(6deg);
+  }
+
+  #tho.rung {
+    animation: rung 0.55s ease;
+  }
+
+  @keyframes rung {
+    20% { transform: rotate(-14deg) scale(1.06); }
+    40% { transform: rotate(8deg) scale(1.06); }
+    60% { transform: rotate(-10deg) scale(1.03); }
+    80% { transform: rotate(4deg); }
+  }
+
+  /* Mũi tên tình yêu */
+  .mui {
+    position: absolute;
+    z-index: 2;
+    width: 90px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #c9a06a, #ffe0a3);
+    box-shadow: 0 0 10px rgba(255, 224, 163, 0.8);
+    transform-origin: 0 50%;
+  }
+
+  .mui::after {
+    content: '';
+    position: absolute;
+    right: -14px;
+    top: -7px;
+    border-left: 16px solid #ff4d79;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    filter: drop-shadow(0 0 6px rgba(255, 77, 121, 0.8));
+  }
+
+  /* Tờ thư mở ra ở giữa màn hình */
+  #the {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 5;
+    width: min(90vw, 370px);
+    padding: 38px 24px 28px;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #fffaf5 0%, #fff0f6 100%);
+    border: 2px dashed #ffb3cf;
+    outline: 6px solid rgba(255, 255, 255, 0.18);
+    color: #4a2340;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 126, 179, 0.75), 0 20px 44px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.6);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  #the.hien {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .seal {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    background: radial-gradient(circle at 35% 35%, #ff8fb5, #d81b60);
+    box-shadow: 0 4px 16px rgba(216, 27, 96, 0.55);
+  }
+
+  .buoc {
+    display: none;
+  }
+
+  .buoc.hien {
+    display: block;
+    animation: len 0.55s ease both;
+  }
+
+  @keyframes len {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .tieude {
+    font-family: 'Dancing Script', cursive;
+    font-size: 33px;
+    line-height: 1.25;
+    color: #b0245f;
+    margin-bottom: 18px;
+  }
+
+  #cauhoi {
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    line-height: 1.25;
+    color: #b0245f;
+    margin-bottom: 22px;
+  }
+
+  #ten {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 19px;
+    font-family: inherit;
+    font-weight: 700;
+    text-align: center;
+    color: #4a2340;
+    background: #fff;
+    border: 2px solid #ffc2d9;
+    border-radius: 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #ten:focus {
+    border-color: #ff4d79;
+    box-shadow: 0 0 0 4px rgba(255, 77, 121, 0.2);
+  }
+
+  #ten.rung {
+    animation: lac 0.4s;
+  }
+
+  @keyframes lac {
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-4px); }
+  }
+
+  #loiTen {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #d81b60;
+  }
+
+  .nut {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    flex-wrap: wrap;
+  }
+
+  .nutTo {
+    border: 0;
+    border-radius: 30px;
+    padding: 13px 28px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #ff8fb5, #ff4d79);
+    box-shadow: 0 8px 18px rgba(255, 77, 121, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .nutTo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(255, 77, 121, 0.5);
+  }
+
+  .nutTo:active {
+    transform: scale(0.95);
+  }
+
+  .nutTo:disabled {
+    cursor: default;
+  }
+
+  #tiep {
+    margin-top: 14px;
+  }
+
+  #khong {
+    border: 0;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: #5a4a63;
+    background: #ece3f0;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
+  }
+
+  #khong.an {
+    display: none;
+  }
+
+  #khong:disabled {
+    cursor: default;
+  }
+
+  #goi {
+    min-height: 22px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #a0607f;
+  }
+
+  #hihi {
+    margin-top: 12px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    color: #ff4d79;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+    display: none;
+  }
+
+  #hihi.hien {
+    display: block;
+    opacity: 1;
+    transform: none;
+  }
+
+  .dong2 {
+    margin-top: 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #b0245f;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+    display: none;
+  }
+
+  .dong2.hien {
+    display: block;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Tim bay */
+  .tim {
+    position: fixed;
+    top: -40px;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 10;
+    animation: roi 2.8s linear forwards;
+  }
+
+  @keyframes roi {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0.15;
+    }
+  }
 </style>
 </head>
 <body>
 <div id="scene">
-  <div id="thienthan">👼</div>
-  <div id="tho"></div>
+  <!-- Thiên thần Cupid -->
+  <div id="thienthan">
+    <svg viewBox="0 0 120 150">
+      <defs>
+        <radialGradient id="anhSang" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff7d6" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#fff7d6" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="canh" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#ffd6e8"/>
+        </linearGradient>
+        <filter id="loeSang" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="mo"/>
+          <feMerge><feMergeNode in="mo"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle cx="60" cy="75" r="60" fill="url(#anhSang)"/>
+      <!-- Cánh trái & phải -->
+      <path d="M52 74 C18 44 6 88 26 112 C34 120 44 116 50 108 Z" fill="url(#canh)"/>
+      <path d="M68 74 C102 44 114 88 94 112 C86 120 76 116 70 108 Z" fill="url(#canh)"/>
+      <!-- Áo choàng -->
+      <path d="M46 64 Q60 56 74 64 L82 132 Q60 142 38 132 Z" fill="#fff8ec" stroke="#f3cf7e" stroke-width="2"/>
+      <path d="M42 96 Q60 102 78 96" stroke="#f3b84b" stroke-width="3" fill="none"/>
+      <!-- Khuôn mặt -->
+      <circle cx="60" cy="46" r="15" fill="#ffe2c8"/>
+      <path d="M45 46 Q44 28 60 28 Q76 28 75 46 Q70 36 60 36 Q50 36 45 46 Z" fill="#f6c86a"/>
+      <circle cx="54" cy="49" r="1.8" fill="#4a2e3a"/>
+      <circle cx="66" cy="49" r="1.8" fill="#4a2e3a"/>
+      <circle cx="49" cy="55" r="3" fill="#ff8fb5" opacity=".65"/>
+      <circle cx="71" cy="55" r="3" fill="#ff8fb5" opacity=".65"/>
+      <path d="M56 55 Q60 58 64 55" stroke="#4a2e3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Vòng hào quang -->
+      <ellipse cx="60" cy="20" rx="20" ry="6" fill="none" stroke="#ffd54a" stroke-width="3.5" filter="url(#loeSang)"/>
+      <!-- Cây cung -->
+      <path d="M92 60 Q114 92 92 124" stroke="#c9a06a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <line x1="92" y1="60" x2="92" y2="124" stroke="#fff" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- Lá thư -->
+  <div id="tho"><span class="tem">♥</span></div>
+
+  <!-- Thiệp nội dung -->
   <div id="the">
-    <h2>Bạn có quý tôi không?</h2>
-    <div class="nut">
-      <button id="khong">1. Không</button>
-      <button id="co">2. Có</button>
+    <div class="seal">❤</div>
+
+    <!-- Bước 1: Nhập tên -->
+    <div id="buoc1" class="buoc hien">
+      <div class="tieude">Người nhận tên gì nhỉ?</div>
+      <input id="ten" type="text" maxlength="20" placeholder="Nhập tên bạn..." autocomplete="off">
+      <div id="loiTen"></div>
+      <button id="tiep" class="nutTo">Tiếp ➜</button>
     </div>
-    <div id="goi"></div>
-    <div id="hihi">hihi!:3</div>
+
+    <!-- Bước 2: Câu hỏi -->
+    <div id="buoc2" class="buoc">
+      <h2 id="cauhoi"></h2>
+      <div class="nut">
+        <button id="khong">1. Không</button>
+        <button id="co" class="nutTo">2. Có</button>
+      </div>
+      <div id="goi"></div>
+      <div id="hihi">hihi!:3</div>
+      <div id="gion" class="dong2">thôi giỡn á 😜</div>
+    </div>
   </div>
 </div>
 
@@ -63,26 +488,61 @@ const scene = document.getElementById('scene');
 const angel = document.getElementById('thienthan');
 const tho = document.getElementById('tho');
 const the = document.getElementById('the');
+const ten = document.getElementById('ten');
+const loiTen = document.getElementById('loiTen');
+const tiep = document.getElementById('tiep');
+const buoc1 = document.getElementById('buoc1');
+const buoc2 = document.getElementById('buoc2');
+const cauhoi = document.getElementById('cauhoi');
 const khong = document.getElementById('khong');
 const co = document.getElementById('co');
 const goi = document.getElementById('goi');
 const hihi = document.getElementById('hihi');
+const gion = document.getElementById('gion');
 
-// ===== Chỉnh ở đây =====
-// dx, dy: lệch so với giữa thư. Lần trượt thì để lệch, lần trúng thì để 0
+// ===== CẤU HÌNH KỊCH BẢN =====
 const CAC_LAN = [
   { dx: 80,   dy: 120,  trung: false },   // lần 1: trượt
   { dx: -120, dy: -100, trung: false },   // lần 2: trượt
   { dx: 0,    dy: 0,    trung: true }     // lần 3: trúng
 ];
-// lời nhắc mỗi lần bấm "Không"
-const LOI_GOI = ['Chắc chưa? 🥺', 'Suy nghĩ lại nha...', 'Đừng mà mà 😢'];
-// ========================
+const SO_LAN_KHONG = 5;
+const LOI_GOI = [
+  'Chắc chưa? 🥺',
+  'Suy nghĩ lại nha...',
+  'Đừng mà mà 😢',
+  'Thêm một lần nữa thôi... 🥹'
+];
 
-// sao lấp lánh
-for (let k = 0; k < 60; k++) {
+// ===== ÂM THANH NHẸ NHÀNG BẰNG WEB AUDIO API =====
+let audioCtx = null;
+function phatAmThanh(tanSo, kieu = 'sine', thoiLuong = 0.15) {
+  try {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = kieu;
+    osc.frequency.setValueAtTime(tanSo, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + thoiLuong);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + thoiLuong);
+  } catch (e) {}
+}
+
+// ===== TẠO BẦU TRỜI SAO LẤP LÁNH =====
+for (let k = 0; k < 65; k++) {
   const s = document.createElement('span');
   s.className = 'sao';
+  const size = (1.5 + Math.random() * 2.5) + 'px';
+  s.style.width = size;
+  s.style.height = size;
   s.style.left = Math.random() * 100 + '%';
   s.style.top = Math.random() * 100 + '%';
   s.style.animationDelay = (-Math.random() * 2.5) + 's';
@@ -90,19 +550,24 @@ for (let k = 0; k < 60; k++) {
   scene.appendChild(s);
 }
 
-// tọa độ tâm của một phần tử, tính trong khung scene
+// Tính tọa độ tâm của một phần tử trong scene
 function tam(el) {
-  const a = scene.getBoundingClientRect(), r = el.getBoundingClientRect();
-  return { x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height / 2 };
+  const a = scene.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  return {
+    x: r.left - a.left + r.width / 2,
+    y: r.top - a.top + r.height / 2
+  };
 }
 
-// bắn một mũi tên từ thiên thần tới điểm (tx, ty)
+// Bắn mũi tên từ thiên thần tới điểm (tx, ty)
 function ban(tx, ty, trung) {
   const A = tam(angel);
-  const dx = tx - A.x, dy = ty - A.y;
+  const dx = tx - A.x;
+  const dy = ty - A.y;
   const goc = Math.atan2(dy, dx) * 180 / Math.PI;
   const d = Math.hypot(dx, dy);
-  const quang = trung ? Math.max(0, d - 95) : d + 220;
+  const quang = trung ? Math.max(0, d - 85) : d + 240;
 
   const mui = document.createElement('div');
   mui.className = 'mui';
@@ -113,7 +578,8 @@ function ban(tx, ty, trung) {
   const anim = mui.animate([
     { transform: `rotate(${goc}deg) translateX(0px)` },
     { transform: `rotate(${goc}deg) translateX(${quang}px)` }
-  ], { duration: 650, easing: 'ease-in', fill: 'forwards' });
+  ], { duration: 620, easing: 'ease-in', fill: 'forwards' });
+
   return { mui, anim };
 }
 
@@ -131,57 +597,128 @@ function banLan() {
     const { mui, anim } = ban(t.x + s.dx, t.y + s.dy, s.trung);
 
     if (s.trung) {
-      // trúng: thư rung, rồi mở ra câu hỏi
       anim.finished.then(() => {
         tho.classList.add('rung');
         setTimeout(() => {
           tho.style.opacity = 0;
+          tho.style.transform = 'rotate(-4deg) scale(0.8)';
           mui.remove();
           the.classList.add('hien');
+          setTimeout(() => ten.focus(), 400);
         }, 600);
       });
     } else {
-      // trượt: mũi tên bay qua rồi mờ đi, lần sau bắn tiếp
       anim.finished.then(() => {
         mui.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' })
           .finished.then(() => mui.remove());
       });
-      setTimeout(banLan, 1300);
+      setTimeout(banLan, 1250);
     }
   }, 300);
 }
-setTimeout(banLan, 800);
 
-// ===== nút Không: nhỏ dần, bấm đủ 4 lần thì biến mất =====
-let bamKhong = 0;
-khong.addEventListener('click', () => {
-  bamKhong++;
-  if (bamKhong >= 4) {
-    khong.classList.add('an');
-    goi.textContent = 'Hết lựa chọn rồi nè 💖';
-    return;
-  }
-  khong.style.transform = `scale(${1 - bamKhong * 0.25})`;
-  goi.textContent = LOI_GOI[bamKhong - 1];
+window.addEventListener('load', () => {
+  setTimeout(banLan, 700);
 });
 
-// ===== nút Có: hiện dòng hihi và tim bay =====
+// ===== BƯỚC 1: NHẬP TÊN =====
+function tiepTuc() {
+  const t = ten.value.trim();
+  if (!t) {
+    phatAmThanh(220, 'triangle', 0.2);
+    loiTen.textContent = 'Nhập tên đã nha 🥺';
+    ten.classList.remove('rung');
+    void ten.offsetWidth;
+    ten.classList.add('rung');
+    ten.focus();
+    return;
+  }
+  phatAmThanh(523.25, 'sine', 0.15);
+  cauhoi.textContent = t + ' ơi, cậu có quý tớ không?';
+  buoc1.classList.remove('hien');
+  buoc2.classList.add('hien');
+}
+
+tiep.addEventListener('click', tiepTuc);
+ten.addEventListener('keydown', e => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === 'Enter') tiepTuc();
+});
+ten.addEventListener('input', () => { loiTen.textContent = ''; });
+
+// ===== BƯỚC 2: XỬ LÝ NÚT KHÔNG & NÚT CÓ =====
+let bamKhong = 0;
+let cau = 1;
+
+khong.addEventListener('click', () => {
+  bamKhong++;
+  phatAmThanh(330 - bamKhong * 25, 'triangle', 0.12);
+
+  if (bamKhong >= SO_LAN_KHONG) {
+    khong.classList.add('an');
+    goi.textContent = 'Hết lựa chọn rồi nè 💖';
+    if (cau === 1) hihi.classList.add('hien');
+    return;
+  }
+
+  khong.style.transform = `scale(${Math.max(0.25, 1 - bamKhong * 0.18)})`;
+  goi.textContent = LOI_GOI[Math.min(bamKhong - 1, LOI_GOI.length - 1)];
+});
+
+function sangCau2() {
+  cau = 2;
+  bamKhong = 0;
+  cauhoi.textContent = 'Vậy cho tớ 500k được không? 🥹';
+  khong.classList.remove('an');
+  khong.style.transform = '';
+  khong.disabled = false;
+  co.style.transform = '';
+  co.disabled = false;
+  goi.textContent = '';
+  hihi.classList.remove('hien');
+
+  buoc2.classList.remove('hien');
+  void buoc2.offsetWidth;
+  buoc2.classList.add('hien');
+}
+
+function thaTim(soLuong = 20) {
+  const icons = ['💖', '💕', '💗', '💓', '🥰'];
+  for (let k = 0; k < soLuong; k++) {
+    const t = document.createElement('span');
+    t.className = 'tim';
+    t.textContent = icons[k % icons.length];
+    t.style.left = Math.random() * 96 + 'vw';
+    t.style.fontSize = (20 + Math.random() * 14) + 'px';
+    t.style.animationDelay = (Math.random() * 0.8) + 's';
+    t.style.animationDuration = (2.2 + Math.random() * 1.2) + 's';
+    t.addEventListener('animationend', () => t.remove());
+    document.body.appendChild(t);
+  }
+}
+
 co.addEventListener('click', () => {
   khong.disabled = true;
   co.disabled = true;
   co.style.transform = 'scale(1.15)';
   goi.textContent = '';
-  hihi.classList.add('hien');
-  for (let k = 0; k < 18; k++) {
-    const t = document.createElement('span');
-    t.className = 'tim';
-    t.textContent = ['💖', '💕', '💗'][k % 3];
-    t.style.left = Math.random() * 100 + 'vw';
-    t.style.animationDelay = Math.random() + 's';
-    t.addEventListener('animationend', () => t.remove());
-    document.body.appendChild(t);
+
+  // Giai điệu vui tươi
+  phatAmThanh(523.25, 'sine', 0.12);
+  setTimeout(() => phatAmThanh(659.25, 'sine', 0.12), 100);
+  setTimeout(() => phatAmThanh(783.99, 'sine', 0.25), 200);
+
+  if (cau === 2) {
+    gion.classList.add('hien');
+    thaTim(12);
+    return;
   }
+
+  hihi.classList.add('hien');
+  thaTim(22);
+  setTimeout(sangCau2, 1800);
 });
 </script>
 </body>
 </html>
+```
